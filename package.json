@@ -1,0 +1,12 @@
+{
+  "name": "solidapi",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  },
+  "keywords": [],
+  "author": "Gabriel Vinícius da Cruz",
+  "license": "ISC",
+  "type": "module"
+}
