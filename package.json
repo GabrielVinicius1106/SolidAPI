@@ -4,9 +4,22 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "server": "tsx watch ./src/server.ts",
+    "build": "tsup src --out-dir build",
+    "start": "node ./build/server.js",
+    "clear": "rm -rf ./build && echo 'Build Directory Cleared.\n'"
   },
   "keywords": [],
   "author": "Gabriel Vinícius da Cruz",
   "license": "ISC",
-  "type": "module"
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "fastify": "^5.8.2"
+  }
 }
