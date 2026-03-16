@@ -1,12 +1,16 @@
 import { app } from "./app.js";
+import { env } from "./env/index.js";
+
+const PORT = env.PORT
+const HOST = env.HOST
 
 app.listen({
-    port: 3000,
-    host: '0.0.0.0'
+    port: PORT,
+    host: HOST
 }).then(() => {
     console.log(`🚀 HTTP Server Running.`);
     console.log("")
-    console.log(`✅ PORT: 3000`)
+    console.log(`✅ http://localhost:${PORT}`)
     console.log("")
     console.log("================================")
     console.log("")
