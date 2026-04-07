@@ -1,0 +1,16 @@
+# version: '3.8' # Versão do Docker Compose. Não Obrigatória
+
+# Serviços
+services: 
+  api-solid-pg: # Nome do Serviço
+    image: bitnami/postgresql # Imagem do Docker Hub
+    container_name: api-solid-pg
+    ports: # Mapeamento de Portas
+      - "5432:5432"
+    environment: # Variáveis de Ambiente
+      - POSTGRESQL_USERNAME=docker
+      - POSTGRESQL_PASSWORD=docker
+      - POSTGRESQL_DATABASE=apisolid
+    
+
+
