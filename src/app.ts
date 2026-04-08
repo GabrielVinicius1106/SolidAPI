@@ -1,12 +1,11 @@
 import fastify, { FastifyReply, FastifyRequest } from "fastify";
-import { PrismaClient } from "@prisma/client";  
-import { randomUUID } from "node:crypto";
+import { registerController } from "./http/controllers/registerController.js";
+import { appRoutes } from "./http/routes.js";
 
 const app = fastify()
 
-app.get("/", async (req: FastifyRequest, res: FastifyReply) => {
-    return res.status(200).send("Hello World :)")
-})
+// Registrar Rotas
+app.register(appRoutes)
 
 
 export { app }

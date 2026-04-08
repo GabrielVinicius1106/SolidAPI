@@ -66,10 +66,12 @@
 
 - Com o **Client** podemos fazer QUERIES no nosso **Database**
 
- ```
- import { PrismaClient } from "@prisma/client";  
+- *log: ['query']* <!-- Assim o Prisma exibe LOGS de QUERYS realizadas no DATABASE -->
 
- const prisma = new PrismaClient() 
+ ```
+    import { PrismaClient } from "@prisma/client";
+
+    export const prisma = new PrismaClient()
 ```
 
 #### Migrations
@@ -102,4 +104,43 @@
   gym    Gym    @relation(fields: [gym_id], references: [id]) <!-- Cria a Relação com Gym -->
   gym_id String
 
-  
+#### BCryptJS
+
+- **Biblioteca de Hashing** utilizada em aplicações **NodeJS**
+
+- *import { hash } from "bcryptjs"*
+
+- const password_hash = await hash(password, <num_rounds>/<salt>)
+
+
+
+
+### Design Patterns
+
+- Organizar a *Aplicação com Princípios SOLID*
+
+#### Controllers
+
+- **Requisições** e **Responses**
+
+- Lidam com a *Entrada e Saída* de *Dados* de uma **Chamada HTTP**
+    > Geralmente associado a um FRAMEWORK: *Express*, *Fastify*, *NestJS*
+
+<!-- Estrutura de Pastas -->
+
+    SolidAPI/
+    ├── env/
+    │   ├─ index.ts
+    ├── http/
+    │   ├─ controllers/
+    │   │   ├── registerController.ts
+    │   ├── routes.ts
+    │   
+    ├── src/
+    │   ├── app.ts
+
+- Separar **Aplicação em Camadas**
+
+#### Services / UseCases
+
+- **Arquivos e Métodos** que lidam com a **LÓGICA DA APLICAÇÃO** e com as **REGRAS DE NEGÓCIO**
