@@ -43,6 +43,8 @@
 - **Criação de Schemas:**
 
 - O prefixo *@@* se refere a *TABELA*
+    > *@@map(<name>)* <!-- Renomear uma Tabela -->
+
 - O prefixo *@* se refere ao *CAMPO*
 
 ```
@@ -73,6 +75,31 @@
 #### Migrations
 
 - Para executar uma migration, executamos:
-    > npx prisma migrate dev
+    > *npx prisma migrate dev*
+
+- Em produção:
+    > *npx prisma migrate deploy*
 
 - Em seguida atribuimos uma **descrição para a migration**
+
+#### Hash x  Encryption
+
+- *HASH* => Via Única. Não é Possível REVERTER <!-- MD5, SHA256, etc. -->
+    > Salvar Senhas no Banco de Dados
+- *ENCRYPT* => Via Dupla. Utiliza CHAVES (pública e privada) para DESENCRIPTAR
+
+#### Relationships
+
+- O *PRISMA* cria *AUTOMATICAMENTE os RELACIONAMENTOS*, digitando:
+    > *user User* => Enter
+    > *user Gym*  => Enter
+
+<!-- Table CheckIns -->
+
+  user    User   @relation(fields: [user_id], references: [id]) <!-- Cria a Relação com User -->
+  user_id String
+
+  gym    Gym    @relation(fields: [gym_id], references: [id]) <!-- Cria a Relação com Gym -->
+  gym_id String
+
+  
