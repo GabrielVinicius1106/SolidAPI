@@ -84,6 +84,9 @@
 
 - Em seguida atribuimos uma **descrição para a migration**
 
+- Para acessar a **Interface** do *Prisma*:
+    > *npx prisma studio* 
+
 #### Hash x  Encryption
 
 - *HASH* => Via Única. Não é Possível REVERTER <!-- MD5, SHA256, etc. -->
@@ -110,37 +113,47 @@
 
 - *import { hash } from "bcryptjs"*
 
+- **Fator de Custo:** NÚMERO de ITERAÇÕES usadas na função de HASH
+
 - const password_hash = await hash(password, <num_rounds>/<salt>)
-
-
 
 
 ### Design Patterns
 
 - Organizar a *Aplicação com Princípios SOLID*
 
+- Separar **Aplicação em Camadas**
+
+- Garantir *Manutenabilidade e Escalabilidade*
+
+- **Responsabilidades Diferentes** para cada **Camada da Aplicação**
+
 #### Controllers
 
-- **Requisições** e **Responses**
+- **Arquivos e Métodos** responsáveis pelas **Requisições** e **Responses** da **API**
 
-- Lidam com a *Entrada e Saída* de *Dados* de uma **Chamada HTTP**
-    > Geralmente associado a um FRAMEWORK: *Express*, *Fastify*, *NestJS*
+- Lidam com a *Entrada e Saída* de *Dados* de uma **Chamada HTTP** *SEI LÁ MAIS O QUE.*
+    > Geralmente associados a um FRAMEWORK: *Express*, *Fastify*, *NestJS*
 
-<!-- Estrutura de Pastas -->
-
-    SolidAPI/
-    ├── env/
-    │   ├─ index.ts
-    ├── http/
-    │   ├─ controllers/
-    │   │   ├── registerController.ts
-    │   ├── routes.ts
-    │   
-    ├── src/
-    │   ├── app.ts
-
-- Separar **Aplicação em Camadas**
 
 #### Services / UseCases
 
-- **Arquivos e Métodos** que lidam com a **LÓGICA DA APLICAÇÃO** e com as **REGRAS DE NEGÓCIO**
+- **Arquivos e Métodos** que lidam com a **Lógica da Aplicação** e com as **Regras de Negócio**
+
+
+#### Repository Pattern
+
+- **Arquivos e Métodos** responsáveis pelo **Acesso e Manipulação de Dados no Banco de Dados**
+
+- *Diminui o Acoplamento* entre Serviços
+
+- **Database** / **InMemory** (array de objetos armazenados na memória)
+
+
+### SOLID Principles
+
+- **Dependency Inversion:**
+    > Services => Repository *X*
+    > Repository => Services *✔* *Criamos essa INVERSÃO através de uma INTERFACE, e RECEBEMOS ela como PARÂMETRO em SERVICES*
+
+
